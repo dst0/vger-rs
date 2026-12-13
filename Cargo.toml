@@ -20,11 +20,12 @@ wgpu = "22.0.0"
 euclid = "0.22.7"
 fontdue = "0.7.2"
 rect_packer = "0.2.1"
-rand = "0.7.3"
 cosmic-text = { git = "https://github.com/lapce/cosmic-text", rev = "25f260eced296296ca22d22a04cbb3026f5fe2a2" }
 # cosmic-text = { path = "../cosmic-text" }
 
 [dev-dependencies]
+# Only the tests use rand; 0.8.6 fixes RUSTSEC-2026-0097 (unsound with a custom logger).
+rand = "0.8.6"
 png = "0.17.6"
 futures = "0.3"
 futures-intrusive = "0.5"
